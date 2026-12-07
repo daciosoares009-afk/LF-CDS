@@ -8,6 +8,7 @@ test("catálogo público pesquisa e limpa filtros sem inventar versões", async 
       name: "SEU REPERTÓRIO. NA POTÊNCIA CERTA.",
     }),
   ).toBeVisible();
+  await expect(page.locator(".brand-intro")).toHaveCount(0, { timeout: 2500 });
   await expect(page.locator(".repertoire-card")).toHaveCount(25);
   await page.screenshot({
     path: `test-results/home-${test.info().project.name}.png`,

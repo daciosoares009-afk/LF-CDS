@@ -27,6 +27,21 @@ body {
   font-size: 16px;
   line-height: 1.6;
 }
+main#conteudo { animation: page-arrive 0.16s ease-out both; }
+@keyframes page-arrive {
+  from { opacity: 0.94; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.route-loading {
+  min-height: 42vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.route-loading p { margin: 0; font-size: 0.85rem; }
+.loading-mark { width: 18px; height: 18px; border: 2px solid #dedede; border-top-color: var(--red); border-radius: 50%; animation: loading-turn 0.7s linear infinite; }
+@keyframes loading-turn { to { transform: rotate(360deg); } }
 a {
   color: inherit;
   text-decoration: none;
@@ -56,10 +71,14 @@ button:disabled {
 a,
 button {
   transition:
-    background 0.18s,
-    color 0.18s,
-    border-color 0.18s;
+    background-color 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.16s ease,
+    box-shadow 0.16s ease;
 }
+button:active,
+.button:active { transform: translateY(1px); }
 p {
   color: var(--muted);
   margin: 0 0 1.2rem;
@@ -126,6 +145,77 @@ section[id] {
 }
 .skip-link:focus {
   top: 12px;
+}
+.brand-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  background: #101010;
+  animation: brand-intro-exit 0.16s ease-in 1.04s both;
+}
+.brand-intro::before {
+  position: absolute;
+  inset: -25%;
+  content: "";
+  background: radial-gradient(ellipse at 50% 45%, rgb(204 0 0 / 16%), transparent 48%);
+  opacity: 0;
+  animation: brand-intro-light 0.9s ease-out both;
+}
+.brand-intro-content {
+  position: relative;
+  display: flex;
+  width: min(74vw, 300px);
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  perspective: 1000px;
+}
+.brand-intro-mark {
+  width: 100%;
+  animation: brand-intro-enter 0.3s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+.brand-intro-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  animation: brand-intro-spin 0.6s cubic-bezier(0.35, 0.05, 0.2, 1) 0.1s both;
+}
+.brand-intro-slogan {
+  margin: 0;
+  color: #fff;
+  font-family: var(--display);
+  font-size: clamp(1.05rem, 3.6vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-align: center;
+  opacity: 0;
+  animation: brand-intro-slogan-in 0.24s ease-out 0.72s both;
+}
+@keyframes brand-intro-light {
+  0% { opacity: 0; }
+  35% { opacity: 1; }
+  100% { opacity: 0.55; }
+}
+@keyframes brand-intro-enter {
+  from { opacity: 0; transform: translateY(10px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes brand-intro-spin {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+@keyframes brand-intro-slogan-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes brand-intro-exit {
+  to { opacity: 0; visibility: hidden; }
 }
 .institutional-bar {
   background: var(--red);
@@ -195,6 +285,58 @@ section[id] {
   border-radius: 2px;
   overflow: hidden;
 }
+.header-search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 100px;
+  z-index: 60;
+}
+.header-search-wrap .header-search {
+  width: 100%;
+}
+.search-suggestions {
+  position: absolute;
+  z-index: 100;
+  top: calc(100% + 10px);
+  left: 0;
+  width: min(100%, 620px);
+  max-height: min(72vh, 620px);
+  overflow: auto;
+  padding: 20px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 14px 40px #0003;
+  animation: search-panel-in 0.16s ease-out both;
+}
+@keyframes search-panel-in {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.search-suggestions.closing { pointer-events: none; animation: search-panel-out 0.13s ease-in both; }
+@keyframes search-panel-out {
+  to { opacity: 0; transform: translateY(-4px); }
+}
+.suggestion-section + .suggestion-section { margin-top: 20px; padding-top: 18px; border-top: 1px solid #eee; }
+.suggestion-section h2 { margin-bottom: 12px; color: #5d5d5d; font: 700 0.7rem var(--interface); letter-spacing: .08em; text-transform: uppercase; }
+.suggestion-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.suggestion-chips a { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #e5e5e5; border-radius: 99px; padding: 7px 11px; font-size: .78rem; }
+.suggestion-chips a:hover, .suggestion-chips a:focus-visible { border-color: var(--red); color: var(--red); }
+.suggestion-category-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 12px; }
+.suggestion-category-grid a { display: flex; justify-content: space-between; gap: 10px; padding: 8px 4px; border-bottom: 1px solid #f0f0f0; font-size: .8rem; }
+.suggestion-category-grid a span:last-child { color: var(--red); }
+.suggestion-category-grid a:hover { color: var(--red); }
+.suggestion-results a { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 8px; border-radius: 5px; }
+.suggestion-results a:hover, .suggestion-results a.active { background: #f7f7f7; }
+.suggestion-result-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff0f0; color: var(--red); }
+.suggestion-result-copy { display: grid; flex: 1; min-width: 0; }
+.suggestion-result-copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .84rem; }
+.suggestion-result-copy small, .suggestion-result-kind { color: #777; font-size: .7rem; }
+.suggestion-empty { display: grid; justify-items: start; gap: 8px; padding: 10px 2px; }
+.suggestion-empty strong { font-size: .92rem; }
+.suggestion-empty span { color: #666; font-size: .8rem; }
+.suggestion-empty a { display: inline-flex; align-items: center; gap: 8px; margin-top: 5px; color: var(--red); font-size: .82rem; font-weight: 600; }
 .header-search input {
   background: #fff;
   color: #202020;
@@ -279,6 +421,11 @@ section[id] {
   gap: 29px;
   min-height: 48px;
   font-size: 0.78rem;
+}
+.nav.open { animation: nav-menu-in 0.16s ease-out both; }
+@keyframes nav-menu-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .nav a {
   min-height: 48px;
@@ -559,7 +706,10 @@ section[id] {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
+.product-card:hover { transform: translateY(-3px); border-color: #c4c4c4; box-shadow: 0 10px 24px #00000012; }
+.product-card:focus-within { border-color: #aaa; }
 .product-image-link {
   display: block;
 }
@@ -936,8 +1086,16 @@ dd {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: #fff;
+  background: transparent;
   object-fit: contain;
+}
+.footer-instagram-logo {
+  border-radius: 12px;
+}
+.footer-tiktok-logo {
+  box-sizing: border-box;
+  border: 1px solid #62626a;
+  background: #26262a;
 }
 .footer-whatsapp-logo {
   width: 28px;
@@ -1234,7 +1392,9 @@ textarea {
   align-items: center;
   padding-block: 24px;
   border-bottom: 1px solid #ddd;
+  transition: background-color 0.16s ease;
 }
+.cart-item:hover { background-color: #fafafa; }
 .cart-item:first-of-type {
   border-top: 1px solid #ddd;
 }
@@ -1813,13 +1973,13 @@ td {
   .menu-toggle svg {
     width: 21px;
   }
-  .header-search {
+  .header-search-wrap {
     grid-column: 1/-1;
     grid-row: 2;
     width: 100%;
-    height: 41px;
     margin-top: 13px;
   }
+  .header-search-wrap .header-search { height: 41px; }
   .header-search input {
     height: 41px;
     font-size: 0.76rem;
@@ -1828,6 +1988,15 @@ td {
   .header-search button {
     width: 44px;
   }
+  .search-suggestions {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    max-height: calc(100dvh - 170px);
+    padding: 16px;
+  }
+  .suggestion-category-grid { grid-template-columns: 1fr; }
   .navigation-band {
     border: 0;
     position: relative;
@@ -2430,5 +2599,18 @@ td {
   *:after {
     transition: none !important;
     animation: none !important;
+  }
+  .brand-intro {
+    animation: brand-intro-exit 0.12s ease-out 0.12s both !important;
+  }
+  .brand-intro::before {
+    opacity: 0.55;
+  }
+  .brand-intro-logo,
+  .brand-intro-mark {
+    animation: none !important;
+  }
+  .brand-intro-slogan {
+    opacity: 1;
   }
 }

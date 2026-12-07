@@ -48,7 +48,7 @@ export function RepertoireCatalog({ products = [] }: { products?: Product[] }) {
               ),
             )[0];
           return (
-            <article key={c.id} className="repertoire-card">
+            <article id={`repertorios-${c.id}`} key={c.id} className="repertoire-card">
               <Folder size={23} strokeWidth={1.4} />
               <div>
                 <h3>{c.name}</h3>

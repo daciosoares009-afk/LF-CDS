@@ -34,7 +34,7 @@ export function ProductVisual({
           sizes={
             detail
               ? "(max-width: 760px) 90vw, 45vw"
-              : "(max-width: 760px) 90vw, 30vw"
+              : "(max-width: 760px) 125px, (max-width: 960px) 30vw, (max-width: 1240px) 28vw, 360px"
           }
           onError={() => setFailed(true)}
         />

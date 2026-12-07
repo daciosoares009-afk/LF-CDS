@@ -75,11 +75,11 @@ export function Footer() {
                 rel="noopener noreferrer"
               >
                 <Image
-                  src="/social/instagram.jpeg"
+                  src="/social/instagram.png"
                   alt=""
                   width={36}
                   height={36}
-                  className="footer-social-logo"
+                  className="footer-social-logo footer-instagram-logo"
                 />
                 Instagram
               </a>
@@ -103,11 +103,11 @@ export function Footer() {
                 rel="noopener noreferrer"
               >
                 <Image
-                  src="/social/tiktok.jpeg"
+                  src="/social/tiktok.png"
                   alt=""
                   width={36}
                   height={36}
-                  className="footer-social-logo"
+                  className="footer-social-logo footer-tiktok-logo"
                 />
                 TikTok
               </a>

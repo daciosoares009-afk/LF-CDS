@@ -14,11 +14,14 @@ import { RepertoireCatalog } from "@/components/catalog";
 import { ProductCard } from "@/components/product-card";
 import { Faqs } from "@/components/faqs";
 import { WhatsAppLogo } from "@/components/whatsapp-logo";
+import { BrandIntro } from "@/components/brand-intro";
 export const dynamic = "force-dynamic";
 export default async function Home() {
   const { products, configured } = await getCatalog();
   return (
-    <main id="conteudo">
+    <>
+      <BrandIntro />
+      <main id="conteudo">
       <section className="hero">
         <div className="shell hero-inner">
           <div className="hero-copy">
@@ -260,10 +263,11 @@ export default async function Home() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <WhatsAppLogo size={18} /> Falar com a LF CDs
+            Falar com a LF CDs
           </a>
         </div>
       </section>
-    </main>
+      </main>
+    </>
   );
 }
