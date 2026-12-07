@@ -120,16 +120,8 @@ export function Footer() {
           </span>
           <span>Conteúdo musical sujeito às autorizações dos titulares.</span>
         </div>
-        <p className="photo-credit">
-          Fotografia de contexto:{" "}
-          <a
-            href="https://unsplash.com/photos/2HLXfEHYCW4"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Paul Esch-Laurent / Unsplash
-          </a>
-          . Equipamento ilustrativo do segmento, não integra o catálogo.
+        <p className="photo-note">
+          A aparelhagem exibida na foto não faz parte do catálogo.
         </p>
       </div>
     </footer>

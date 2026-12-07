@@ -51,8 +51,8 @@ export default async function Home() {
           </div>
           <figure className="hero-photograph">
             <Image
-              src="/images/som-automotivo.jpg"
-              alt="Subwoofer instalado no porta-malas de um carro, fotografia de contexto automotivo"
+              src="/images/lf-cds-paredao.jpeg"
+              alt="Paredão automotivo montado em um reboque, com caixas de som iluminadas em roxo"
               fill
               priority
               sizes="(max-width: 760px) 100vw, 55vw"

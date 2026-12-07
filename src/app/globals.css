@@ -78,7 +78,9 @@ button {
     box-shadow 0.16s ease;
 }
 button:active,
-.button:active { transform: translateY(1px); }
+.button:active,
+a.button:active,
+.icon-button:active { transform: translateY(1px); }
 p {
   color: var(--muted);
   margin: 0 0 1.2rem;
@@ -578,7 +580,7 @@ section[id] {
 }
 .hero-photograph img {
   object-fit: cover;
-  object-position: 58% 50%;
+  object-position: 50% 50%;
 }
 .hero-photograph:after {
   content: "";
@@ -708,8 +710,10 @@ section[id] {
   overflow: hidden;
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
-.product-card:hover { transform: translateY(-3px); border-color: #c4c4c4; box-shadow: 0 10px 24px #00000012; }
 .product-card:focus-within { border-color: #aaa; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .product-card:hover { transform: translateY(-3px); border-color: #c4c4c4; box-shadow: 0 10px 24px #00000012; }
+}
 .product-image-link {
   display: block;
 }
@@ -1129,14 +1133,11 @@ dd {
   font-size: 0.66rem;
   color: #aaa;
 }
-.photo-credit {
+.photo-note {
   font-size: 0.6rem;
   color: #a8a8a8;
   margin: 14px 0 0;
   padding-bottom: 20px;
-}
-.photo-credit a {
-  text-decoration: underline;
 }
 .breadcrumbs {
   display: flex;
@@ -1385,6 +1386,8 @@ textarea {
   gap: 40px;
   align-items: start;
 }
+.cart-layout > *,
+.catalog-layout > * { min-width: 0; }
 .cart-item {
   display: grid;
   grid-template-columns: 115px 1fr auto;
@@ -1394,7 +1397,10 @@ textarea {
   border-bottom: 1px solid #ddd;
   transition: background-color 0.16s ease;
 }
-.cart-item:hover { background-color: #fafafa; }
+.cart-item > div { min-width: 0; }
+@media (hover: hover) {
+  .cart-item:hover { background-color: #fafafa; }
+}
 .cart-item:first-of-type {
   border-top: 1px solid #ddd;
 }
@@ -1936,6 +1942,8 @@ td {
     gap: 0 20px;
     padding-block: 12px;
   }
+  .header-inner > *,
+  .header-search-wrap { min-width: 0; }
   .brand img {
     width: 52px;
     height: 52px;
@@ -2336,7 +2344,7 @@ td {
     gap: 10px;
     font-size: 0.63rem;
   }
-  .photo-credit {
+  .photo-note {
     font-size: 0.58rem;
     line-height: 1.7;
   }
@@ -2501,6 +2509,7 @@ td {
   .cart-layout {
     gap: 30px;
   }
+  .cart-item > strong { align-self: start; }
   .dashboard-header {
     align-items: start;
     flex-direction: column;

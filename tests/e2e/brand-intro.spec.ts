@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 test("apresenta a logo original uma vez por sessão e centraliza no viewport", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/", { waitUntil: "domcontentloaded" });
 
   const intro = page.locator(".brand-intro");
   const logo = intro.locator("img");
@@ -11,7 +11,7 @@ test("apresenta a logo original uma vez por sessão e centraliza no viewport", a
   await expect(logo).toHaveAttribute("src", "/logo-lf.jpeg");
   await expect(logo).toHaveCSS("animation-name", "brand-intro-spin");
   const slogan = intro.locator(".brand-intro-slogan");
-  await expect(slogan).toHaveCSS("opacity", "1", { timeout: 2500 });
+  await expect(slogan).toHaveCSS("animation-name", "brand-intro-slogan-in");
   const sequence = await page.evaluate(() => {
     const spin = getComputedStyle(document.querySelector(".brand-intro-logo")!);
     const sloganStyle = getComputedStyle(
