@@ -36,6 +36,7 @@ export function Footer() {
             <Link href="/catalogo?tipo=digital">Repertórios digitais</Link>
             <Link href="/catalogo?tipo=update">Atualizações</Link>
             <Link href="/conta">Minha conta e pedidos</Link>
+            <Link href="/feedbacks">Feedbacks</Link>
             <Link href="/carrinho">Meu carrinho</Link>
           </div>
           <div>

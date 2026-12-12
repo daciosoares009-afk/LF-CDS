@@ -140,6 +140,15 @@ export default async function Account() {
         </p>
       </section>
       <section className="account-section">
+        <h2>Compartilhe sua experiência</h2>
+        <p>
+          Seu feedback ajuda a LF CDs a melhorar o atendimento e os repertórios.
+        </p>
+        <Link className="button secondary" href="/feedbacks">
+          Enviar feedback
+        </Link>
+      </section>
+      <section className="account-section">
         <h2>Meu perfil</h2>
         <ProfileForm name={profile?.name || ""} />
       </section>

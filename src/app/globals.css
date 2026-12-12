@@ -1290,8 +1290,25 @@ textarea {
 .empty h3 {
   margin-bottom: 15px;
 }
+.feedback-empty {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+.feedback-empty-icon {
+  color: var(--red);
+}
+.feedback-empty p {
+  max-width: 620px;
+}
 .empty .button {
   margin-top: 10px;
+}
+.feedback-account-link a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .catalog-section .empty {
   background: #303030;
