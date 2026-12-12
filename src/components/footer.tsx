@@ -29,9 +29,6 @@ export function Footer() {
               <br />
               para quem tem identidade no som.
             </p>
-            <Link className="footer-feedback-cta" href="/feedbacks">
-              Enviar feedback
-            </Link>
           </div>
           <div>
             <h3>COMPRE NA LF CDs</h3>
