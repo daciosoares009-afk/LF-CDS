@@ -1,11 +1,11 @@
-const CACHE_NAME = "lf-cds-shell-v2";
+const CACHE_NAME = "lf-cds-shell-v3";
 const OFFLINE_PAGE = "/offline.html";
 const SHELL_FILES = [
   OFFLINE_PAGE,
   "/logo-lf.jpeg",
-  "/icons/icon-192.png",
-  "/icons/icon-512.png",
-  "/icons/icon-maskable-512.png",
+  "/icons/lf-cds-install-192-v2.png",
+  "/icons/lf-cds-install-512-v2.png",
+  "/icons/lf-cds-install-maskable-512-v2.png",
 ];
 
 self.addEventListener("install", (event) => {
