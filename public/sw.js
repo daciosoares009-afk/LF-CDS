@@ -1,4 +1,4 @@
-const CACHE_NAME = "lf-cds-shell-v1";
+const CACHE_NAME = "lf-cds-shell-v2";
 const OFFLINE_PAGE = "/offline.html";
 const SHELL_FILES = [
   OFFLINE_PAGE,
