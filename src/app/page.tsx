@@ -265,6 +265,9 @@ export default async function Home() {
           >
             Falar com a LF CDs
           </a>
+          <Link className="home-feedback-link" href="/feedbacks">
+            Enviar feedback
+          </Link>
         </div>
       </section>
       </main>

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MessageSquareText } from "lucide-react";
-import { WhatsAppLogo } from "@/components/whatsapp-logo";
-import { whatsapp } from "@/lib/catalog";
+import { FeedbackForm } from "./feedback-form";
 
 export const metadata: Metadata = {
   title: "Feedbacks",
@@ -21,36 +20,27 @@ export default function Feedbacks() {
 
       <div className="page-heading">
         <p className="eyebrow">A experiência de quem escolhe a LF CDs</p>
-        <h1>Feedbacks</h1>
+        <h1>Conte como foi sua experiência</h1>
         <p>
           Sua opinião ajuda a LF CDs a melhorar o atendimento e os repertórios.
+          Preencha o formulário e revise a mensagem antes de enviar pelo WhatsApp.
         </p>
       </div>
 
-      <section
-        className="empty feedback-empty"
-        aria-labelledby="feedback-title"
-      >
-        <MessageSquareText
-          className="feedback-empty-icon"
-          size={42}
-          strokeWidth={1.5}
-          aria-hidden="true"
-        />
-        <h2 id="feedback-title">Ainda não há feedbacks publicados.</h2>
-        <p>
-          Se você já comprou ou conversou com a LF CDs, pode contar como foi sua
-          experiência pelo WhatsApp. Nenhum comentário é publicado
-          automaticamente.
-        </p>
-        <a
-          className="button"
-          href={whatsapp("Olá! Quero enviar um feedback para a LF CDs.")}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <WhatsAppLogo size={18} /> Enviar feedback
-        </a>
+      <section className="feedback-panel" aria-labelledby="feedback-title">
+        <div className="feedback-panel-heading">
+          <MessageSquareText
+            className="feedback-empty-icon"
+            size={30}
+            strokeWidth={1.5}
+            aria-hidden="true"
+          />
+          <div>
+            <h2 id="feedback-title">Seu feedback</h2>
+            <p>Os campos com * são obrigatórios.</p>
+          </div>
+        </div>
+        <FeedbackForm />
       </section>
 
       <p className="muted feedback-account-link">
