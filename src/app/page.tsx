@@ -15,6 +15,7 @@ import { ProductCard } from "@/components/product-card";
 import { Faqs } from "@/components/faqs";
 import { WhatsAppLogo } from "@/components/whatsapp-logo";
 import { BrandIntro } from "@/components/brand-intro";
+import { PwaInstallButton } from "@/components/pwa-install-button";
 export const dynamic = "force-dynamic";
 export default async function Home() {
   const { products, configured } = await getCatalog();
@@ -44,6 +45,7 @@ export default async function Home() {
               <a className="text-link" href="#repertorios">
                 Conhecer os estilos
               </a>
+              <PwaInstallButton />
             </div>
             <p className="hero-signature">
               LF CDs <span>Potência & Qualidade</span>

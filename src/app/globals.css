@@ -506,6 +506,84 @@ section[id] {
   gap: 25px;
   flex-wrap: wrap;
 }
+.pwa-install-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 15px;
+  border: 1px solid #777;
+  border-radius: 2px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.pwa-install-button:hover {
+  border-color: var(--red);
+  background: var(--red);
+}
+.pwa-install-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.pwa-install-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(440px, calc(100% - 32px));
+  max-width: none;
+  margin: auto;
+  padding: 34px;
+  border: 0;
+  border-top: 4px solid var(--red);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 22px 70px rgb(0 0 0 / 35%);
+}
+.pwa-install-dialog::backdrop {
+  background: rgb(0 0 0 / 68%);
+  backdrop-filter: blur(2px);
+}
+.pwa-install-dialog h2 {
+  padding-right: 20px;
+  color: var(--ink);
+  font-size: 2rem;
+}
+.pwa-install-dialog p:not(.eyebrow) {
+  margin: 16px 0 22px;
+  color: #555;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+.pwa-install-dialog .eyebrow {
+  margin-bottom: 10px;
+  color: var(--red);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.pwa-dialog-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #555;
+}
+.pwa-dialog-close:hover {
+  background: #eee;
+  color: var(--ink);
+}
 .button {
   min-height: 46px;
   padding: 12px 23px;
